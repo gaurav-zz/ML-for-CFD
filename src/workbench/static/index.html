@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airfoil Workbench · PEC Aerospace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner"><strong>Airfoil Workbench</strong><span>PEC Aerospace Engineering</span></div></header>
+  <main>
+    <h1>Section screening</h1>
+    <p class="intro">Estimate lift, drag, and pitching moment from your airfoil geometry.</p>
+    <div class="workspace">
+      <aside class="panel controls" aria-label="Screening inputs">
+        <h2>Airfoil inputs</h2>
+        <nav class="tabs" aria-label="Input method">
+          <button type="button" data-mode="files" aria-pressed="true">Upload files</button>
+          <button type="button" data-mode="naca" aria-pressed="false">NACA</button>
+          <button type="button" data-mode="paste" aria-pressed="false">Paste</button>
+          <button type="button" data-mode="draw" aria-pressed="false">Draw</button>
+        </nav>
+        <div id="files-pane">
+          <label id="dropzone" class="dropzone"><span>Choose files or drop them here</span><small>DAT, TXT, CSV, PNG, JPEG · multiple files</small><input type="file" id="files" multiple accept=".dat,.txt,.csv,.png,.jpg,.jpeg"></label>
+          <details><summary>Supported shapes and formats</summary><p>Use a Selig contour (tail → nose → tail), a Lednicer file with branch counts, or three columns of x, upper y, lower y. Coordinates may use spaces or commas.</p><p>For images, use one dark closed outline or filled silhouette on a light background with a margin. Keep the nose left and the chord horizontal. Crop away axes and labels.</p></details>
+        </div>
+        <div id="naca-pane" hidden>
+          <label>Designation(s)<textarea id="naca-codes" rows="2" spellcheck="false" placeholder="2412, 23012, 63-212, 64A410"></textarea></label>
+          <p class="help">Separate designations with commas or new lines. Use a hyphen for a 6-series section, e.g. 63-012. To change classic 6-series loading, enter e.g. 63-212 a=0.5. Use original coordinates to reproduce a particular specimen.</p>
+          <button type="button" id="add-naca" class="secondary">Add to batch</button>
+        </div>
+        <div id="paste-pane" hidden>
+          <label>Airfoil name<input id="paste-name" placeholder="Custom section"></label>
+          <label>Coordinates<textarea id="coords" rows="5" spellcheck="false" placeholder="x, y_upper, y_lower&#10;0, 0, 0&#10;0.25, 0.06, -0.04&#10;0.65, 0.035, -0.02&#10;1, 0, 0"></textarea></label>
+          <button type="button" id="add-paste" class="secondary">Add to batch</button>
+        </div>
+        <div id="draw-pane" hidden>
+          <label>Sketch name<input id="draw-name" placeholder="Drawn section"></label>
+          <p class="help">Choose a surface, then click points or drag between the fixed nose and tail. Draw both surfaces.</p>
+          <div class="sketch-tools"><div class="tabs"><button type="button" data-side="upper" aria-pressed="true">Upper</button><button type="button" data-side="lower" aria-pressed="false">Lower</button></div><button id="undo" type="button" class="link-button" disabled>Undo stroke</button></div>
+          <canvas id="sketch" aria-label="Draw upper and lower surfaces from left to right"></canvas>
+          <button type="button" id="add-draw" class="secondary">Add to batch</button>
+        </div>
+        <div class="queue-title"><h3>Batch <span id="queue-count"></span></h3><button type="button" id="example" class="link-button">Add example</button></div>
+        <ul id="queue" aria-label="Queued airfoils"></ul>
+        <section class="flow"><h2>Operating conditions</h2>
+          <div class="mode-line"><label for="angle-mode">Angle of attack (°)</label><select id="angle-mode"><option value="list">Angle list</option><option value="sweep">Angle sweep</option></select></div>
+          <div id="angle-list"><input type="text" id="angles" value="5" aria-label="Angles in degrees" aria-describedby="angle-note"><p class="help" id="angle-note">Enter one angle or several, e.g. −5, 0, 5.</p></div>
+          <div id="angle-range" class="triple" hidden><label>From (°)<input type="number" id="angle-start" step="any" value="-6"></label><label>To (°)<input type="number" id="angle-end" step="any" value="14"></label><label>Points<input type="number" id="angle-count" min="2" max="101" step="1" value="11"></label></div>
+          <div class="mode-line"><label for="flow-basis">Flow inputs</label><select id="flow-basis"><option value="re">Reynolds number</option><option value="chord">Chord and speed</option></select></div>
+          <div id="dimensional-flow" hidden><div class="pair"><label>Chord (m)<input type="number" id="chord" min="0" step="any" value="0.3"></label><label>Speed (m/s)<input type="number" id="speed" min="0" step="any" value="10"></label></div><label>Kinematic viscosity (m²/s)<input type="number" id="nu" min="0" step="any" value="0.000015"></label><p class="help" id="derived-re"></p></div>
+          <div class="pair"><label id="direct-flow">Reynolds number<input type="number" id="re" min="0" step="any" value="200000"></label><label>Ncrit<input type="number" id="ncrit" min="0" step="any" value="9"></label></div>
+          <button type="button" id="predict" class="primary">Predict coefficients <span aria-hidden="true">→</span></button>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </aside>
+      <div class="output">
+        <section class="panel profile"><div class="panel-head"><h2>Section profile</h2><select id="profile-select" aria-label="Select a section to inspect" disabled><option>Choose an airfoil</option></select></div>
+          <div class="plot"><canvas id="profile" aria-label="Sampled upper and lower surfaces in chord units"></canvas><p id="plot-message">Run a prediction to inspect the sampled section.</p></div>
+          <div class="profile-foot"><span id="profile-format">Model geometry</span><span id="profile-detail"></span></div>
+        </section>
+        <section class="panel polars"><div class="panel-head"><h2>Lift and drag polars</h2><button type="button" id="plot-sweep" class="secondary">Run angle sweep</button></div>
+          <p class="help" id="polar-info">Choose at least two angles to plot a section.</p>
+          <div id="polar-plots" hidden>
+            <figure><figcaption>Cl vs angle of attack</figcaption><canvas id="cl-plot" aria-label="Lift coefficient versus angle of attack"></canvas><p id="cl-extrema"></p></figure>
+            <figure><figcaption>Cd vs angle of attack</figcaption><canvas id="cd-plot" aria-label="Drag coefficient versus angle of attack"></canvas><p id="cd-extrema"></p></figure>
+          </div>
+        </section>
+        <section class="panel results"><div class="panel-head"><h2>Coefficient estimates</h2><button type="button" id="export" class="secondary" disabled>Download CSV</button></div>
+          <div class="table-scroll" role="region" aria-label="Coefficient results" tabindex="0"><table><thead><tr><th scope="col">Airfoil</th><th scope="col">α (°)</th><th scope="col">Cl</th><th scope="col">Cd</th><th scope="col">Cm</th><th scope="col">Cl/Cd</th><th scope="col">Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <p id="result-count" class="help">Run a prediction to populate this table.</p>
+        </section>
+        <p class="model-note"><strong>Frozen CPU Huber model</strong> · Steady 2D, incompressible, free-transition screening. Coefficients follow the training source conventions. Confirm shortlisted sections with a suitable reference.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

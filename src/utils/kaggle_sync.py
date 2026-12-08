@@ -142,6 +142,7 @@ def _source_cell(source_root: Path, accelerator: str, machine_shape: str | None 
     """Embed an allowlisted source snapshot, never data, credentials, or weights."""
     root = Path(source_root)
     files = [*root.glob("src/**/*.py"), *root.glob("tests/**/*.py")]
+    files.append(root / "src/geometry/naca6_profiles.csv")  # Public coordinate mapping constants.
     files += [*root.glob("configs/accuracy_baseline/*.json"),
               *root.glob("configs/accuracy_baseline/*.csv")]
     files += [root / name for name in (

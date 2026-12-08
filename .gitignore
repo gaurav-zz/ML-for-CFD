@@ -34,10 +34,13 @@ results/models/*
 .ipynb_checkpoints/
 .DS_Store
 HANDOFF.md
-session-ses_eb14.md
+session-ses_*.md
 
-# Personal report: keep every copy local, including the docs/ template.
-Minor_Project_Progress_Report.docx
+# Personal reports & local study guides: keep every copy local, including builder scripts.
+*.docx
 synopsis minor project (1).pdf
-docs/build_progress_report.py
+docs/build_*.py
+docs/final_report_part*.py
+docs/generate_report_figures.py
+docs/ooxml_pec_writer.py
 docs/figures/

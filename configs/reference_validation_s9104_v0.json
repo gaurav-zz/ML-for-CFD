@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "protocol_id": "reference_validation_s9104_v0",
+  "status": "frozen_shadow_and_evidence_only",
+  "production_adoption_approved": false,
+  "model_fits": 0,
+  "solver_runs": 0,
+  "automatic_case_substitution": false,
+  "identity_proposal": {
+    "method_id": "branch_arclength_intrinsic_frame_v0",
+    "role": "shadow_comparison_only",
+    "raw_inputs_immutable": true,
+    "preserve_separate_branch_endpoints": true,
+    "coordinate_repair": false,
+    "normalization": {
+      "centroid": "shared arc-length-weighted line-segment centroid over both branches",
+      "covariance": "shared exact line-segment covariance, including segment vector outer product divided by 12",
+      "scale": "combined vertex-set Euclidean diameter, NOT physical chord",
+      "rotation": "ordered covariance principal axes, with conditioning diagnostics"
+    },
+    "distance": "maximum paired-parameter Euclidean distance at the union of normalized arc-length knots; maximum over branches before minimum over representations",
+    "representations": {
+      "common_coordinate_sign_choices": 4,
+      "branch_assignments": 2,
+      "independent_traversal_choices": 4,
+      "total": 32
+    },
+    "score_units": "dimensionless after diameter normalization",
+    "relative_eigenvalue_gap_definition": "(lambda_max - lambda_min) / lambda_max, lambda_max > 0",
+    "relative_eigenvalue_gap_cutoff": 1e-8,
+    "synthetic_clone_replay_target": 1e-10,
+    "replay_target_is_not_an_identity_acceptance_threshold": true,
+    "near_match_threshold": null,
+    "exact_match_threshold": null,
+    "qualifies_archive_absence": false,
+    "qualifies_physics_or_model_support": false,
+    "unsupported_or_inconclusive": [
+      "nonfinite or unrepresentable coordinate arithmetic",
+      "empty, constant, or zero-length individual branch",
+      "collapsed positive-length normalized knot intervals",
+      "nonfinite or materially non-positive-semidefinite covariance",
+      "nonpositive largest eigenvalue",
+      "eigenvalue tie or numerical uncertainty at the gap cutoff",
+      "ill-conditioned eigenframe or clone replay not meeting the numerical target"
+    ],
+    "synthetic_tests": [
+      "closed and open trailing edges, with unequal branch lengths",
+      "rotations, translations, positive uniform scale and permitted reflections",
+      "branch swaps and independently reversed nonuniform traversal knots",
+      "consecutive duplicate points and nonuniform exact collinear subdivisions",
+      "narrow knot-localized and broader non-collinear perturbations",
+      "zero-length branches and collapsed knot intervals",
+      "eigenvalue-gap boundary and nearly isotropic cases",
+      "large translations that have already quantized coordinate detail"
+    ],
+    "perturbation_levels_in_normalized_units": [1e-4, 1e-3, 1e-2],
+    "legacy_registry": {
+      "source_archive_sha256": "6c052006c8002c6852c4e118c85dcc8a1676d1645f47153efbcda5a761b11e39",
+      "source_count": 825,
+      "unresolved_source_count": 81,
+      "stations": 201,
+      "exact_chord": 1e-6,
+      "near_chord": 1e-3,
+      "leading_gap_chord": 1e-3,
+      "trailing_gap_chord": 5e-2,
+      "wrapped_nose_chord": 1e-3,
+      "gates_and_decisions_unchanged": true
+    }
+  },
+  "reference_case": {
+    "case_id": "S9104",
+    "qualification_status": "found_but_unqualified",
+    "author_page": "https://m-selig.ae.illinois.edu/uiuc_lsat/s9104/s9104.html",
+    "author_coordinates": "https://m-selig.ae.illinois.edu/uiuc_lsat/s9104/s9104.dat",
+    "database_coordinates": "https://m-selig.ae.illinois.edu/ads/coord/s9104.dat",
+    "prior_author_coordinate_sha256": "82541d65d54255f6f2a8b5028faeb223fc1fd97bcdedf84bfddcbccff1a60ecf",
+    "coordinate_license": "CC BY 4.0 as declared by the author; retain attribution",
+    "published_original_contour_points": 81,
+    "published_analysis_points": 160,
+    "published_repaneled_command": "ppar | n | 160",
+    "published_solver": "XFOIL 6.96",
+    "published_conditions": {"Re": 200000, "Mach": 0, "Ncrit": 9},
+    "primary_Alpha": 5,
+    "secondary_Alphas_if_exact_rows_exist": [0, 10],
+    "machine_polar_url": null,
+    "analyzed_geometry_export_url": null,
+    "use_plot_annotations_as_reference_rows": false,
+    "digitize_or_interpolate_reference_rows": false,
+    "regenerate_reference_with_a_solver": false,
+    "qualification_gates": [
+      "full machine-readable Alpha/Cl/Cd/Cm polar with explicit conditions and missing/failed rows retained",
+      "analyzed geometry export bound to the polar and original version, with serialization precision documented",
+      "complete repaneling and normalization state, including remaining PPAR controls and any geometry changes",
+      "Alpha/Cartesian/chord, force, moment-reference and coefficient normalization conventions confirmed",
+      "trip inputs and transition assumptions confirmed, not inferred from transition outputs",
+      "available sweep initialization, iteration/convergence and solver provenance recorded with quality limitations",
+      "model training conventions established as compatible before any model/reference comparison",
+      "full-source identity qualification before claiming dataset-unseen validation or scoring this case under the current reserved-holdout policy"
+    ]
+  },
+  "future_comparison": {
+    "execution_gate": "all required reference, convention, and identity inputs qualified in a separately versioned execution record",
+    "model_selection": "explicit fold 0, fixed members 42/43/44, verified selective-floor research bundle; no promotion or refit",
+    "coefficient_metrics": ["absolute Cl/Cd/Cm errors at exact matched rows", "relative Cd error only with positive reference Cd", "signed L/D discrepancy"],
+    "missing_conditions": "unresolved, not interpolated or silently excluded",
+    "engineering_acceptance_budgets": null,
+    "qualified_confidence_claim": false,
+    "ranking_metrics": "not estimable from one airfoil; retain frozen k=5 and B=10 for a later eligible multi-geometry pool",
+    "k": 5,
+    "B": 10,
+    "timing_scope": "geometry preparation, reference lookup, model loading/inference and review work separately; no inferred solver savings"
+  }
+}

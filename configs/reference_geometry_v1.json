@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "protocol_id": "e387e_as_built_table_and_frame_v1",
+  "status": "frozen_source_bound_transcription_and_frame_audit_only",
+  "case_id": "UIUC_E387E_V4_clean",
+  "source": {
+    "kernel": "purplray/airfoil-reference-recovery",
+    "report_path": "originals/primary_report.pdf",
+    "report_sha256": "ef71fe7cb30e94cf59cd8cd1a7ab37510c8156ef280995d022af07529a5bcd37",
+    "recovery_protocol_sha256": "007b181ef1ccfa04ba4ba2007a38c4b1d320137f3a54f2cb8efaf45c2f280d43",
+    "model_designation": "E387 (E)",
+    "builder": "Y. Tinel",
+    "table_heading": "actual",
+    "table_location": "Appendix A, printed page 110, PDF page 131",
+    "table_pdf_page": 131,
+    "coordinates": "published x/c and y/c, not assumed normalized model-feature coordinates",
+    "coordinate_decimal_places": 6,
+    "published_order": "upper trailing edge to sampled nose to lower trailing edge",
+    "context_pdf_pages": [20, 25, 35, 42, 47, 60, 61, 69, 130, 131]
+  },
+  "table_selection": {
+    "layout_kernel": "purplray/airfoil-as-built-reference-table-layout",
+    "layout_sha256": "a6918bbcb16771e502e4130c1c8039c3444795c92b817ecc992a7c23db1ca766",
+    "layout_receipt_sha256": "fae6cd2d7a33804742e37769e24b83a0127dbdab1e79a7749080b08f871e7a2b",
+    "layout_protocol_sha256": "94541cc21485c9b3f4ce9e91ddb76b8e5552dd3095781bbb60473ccbdbd5b4a5",
+    "heading_bbox_pdf_points": [195, 125, 296, 170],
+    "expected_heading_words": ["E387", "(E)", "actual", "x/c", "y/c"],
+    "expected_rows": 92,
+    "row_y_tolerance_pdf_points": 0.5,
+    "regions": [
+      {"name": "actual_column_1", "bbox": [195, 170, 296, 708], "column_separator_x": 243, "rows": 57},
+      {"name": "actual_column_2", "bbox": [312, 95, 412, 427], "column_separator_x": 360, "rows": 35}
+    ]
+  },
+  "execution": {
+    "cloud_cpu_only": true,
+    "maximum_reference_download_requests": 0,
+    "maximum_dependency_install_attempts_per_job": 1,
+    "dependency_install_timeout_seconds": 180,
+    "pdf_extractor": "pdfplumber==0.11.9",
+    "maximum_inspected_pages": 10,
+    "maximum_words_per_page": 5000,
+    "maximum_characters_per_page": 50000,
+    "maximum_page_render_pixels": 5000000,
+    "maximum_wall_seconds_per_job": 600,
+    "graph_digitization": false,
+    "OCR_or_manual_numeric_retyping": false,
+    "source_pdf_and_numeric_tokens_preserved": true
+  },
+  "table_qualification": {
+    "selection_by_source_heading_and_layout_not_model_error": true,
+    "freeze_exact_column_windows_and_row_count_after_layout_review": true,
+    "character_positions_and_word_tokens_retained": true,
+    "reject_unpaired_or_ambiguous_rows_and_changed_precision": true,
+    "independent_character_and_word_transcription_comparison_required": true,
+    "no_sorting_by_airfoil_x_or_point_deduplication": true,
+    "no_gap_closure_smoothing_repaneling_or_coordinate_correction": true,
+    "raw_closed_contour_not_assumed": true,
+    "nominal_DAT_not_substituted_for_as_built_table": true,
+    "published_precision_not_instrument_precision": true,
+    "derivative_distribution_license_not_assumed_from_public_PDF": true
+  },
+  "frame_audit": {
+    "existing_endpoint_and_registry_QA_only": true,
+    "any_minimum_x_split_is_a_documented_index_view_not_a_physical_LE_certificate": true,
+    "feature_frame_transform_not_a_source_Alpha_or_moment_conversion": true,
+    "descriptor_leading_edge_radius_fit": false,
+    "source_identity_thresholds_changed": false,
+    "full_archive_download_or_novelty_reclassification": false
+  },
+  "remaining_gates": [
+    "as-built physical chord/Alpha/moment/force-sign frame binding to model source-label convention",
+    "Mach and transition/roughness compatibility; Ncrit not inferred from tunnel turbulence",
+    "separate lift/moment and drag run conditions; no joint row assembly or nearest-query substitution",
+    "full-source geometry identity and canonical split qualification before any unseen/model score claim"
+  ],
+  "model_comparison_approved": false,
+  "model_inference_calls": 0,
+  "model_fits": 0,
+  "solver_runs": 0,
+  "training_dataset_modified": false,
+  "matched_model_reference_qualified": false
+}

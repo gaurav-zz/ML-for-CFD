@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "protocol_id": "joint_risk_development_v1",
+  "status": "frozen_research_only",
+  "budget_profile_sha256": "2a14e4df2627ddbc06c08b465ef2469525f951935e4b8f30d47035cbc524ae36",
+  "qualified_confidence": false,
+  "production_adoption_approved": false,
+  "automatic_solver_approved": false,
+  "surrogate_refits": 0,
+  "maximum_risk_fits": 3,
+  "dimensional_load_context": null,
+  "source": "verified selective-floor OOF predictions; inspected development source labels, not independent experimental truth",
+  "partitions": {
+    "reuse_frozen_conditional_risk_partitions": true,
+    "risk_fit_geometries_per_fold": 48,
+    "threshold_calibration_geometries_per_fold": 47,
+    "audit_geometries_per_fold": [96, 96, 95],
+    "no_cross_fold_pooling": true,
+    "upstream_fit_stopping_and_canonical_holdout_overlap_forbidden": true
+  },
+  "features": {
+    "base": "conditional_risk.FEATURE_NAMES: flow, eight descriptors, predicted means, raw log-Cd spread and fixed geometry support proxy",
+    "additional": ["member_Cl_std", "member_Cm_std"],
+    "spread": "sample standard deviation ddof=1 over the three saved raw members; Cl/Cm transforms are identity",
+    "reference_labels_or_errors_as_features": false,
+    "geometry_ids_or_positions_as_features": false,
+    "geometry_support_is_not_physical_or_identity_qualification": true
+  },
+  "risk_model": {
+    "estimator": "HistGradientBoostingClassifier",
+    "max_iter": 100,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "l2_regularization": 1,
+    "min_samples_leaf": 200,
+    "early_stopping": false,
+    "random_states": [20261124, 20261125, 20261126],
+    "weighting": "equal total weight per eligible risk-fit geometry, scaled so mean row weight is one; no class balancing",
+    "min_samples_leaf_counts_rows_not_geometries": true,
+    "output": "uncalibrated ranking score, not a confidence percentage"
+  },
+  "target": "any joint-budget failure or numerical raw-member saturation; unknown reference labels excluded from risk fitting and counted conservatively as failed in calibration/audit",
+  "methods": ["raw_log_Cd_std", "joint_learned_risk"],
+  "common_eligibility": "no numerical hard referral and within closed risk-fit feature ranges; no reference-dependent runtime mask",
+  "calibration": {
+    "quantiles": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0],
+    "quantile_method": "lower",
+    "acceptance": "score <= threshold; ties never split",
+    "minimum_accepted_geometries": 20,
+    "maximum_accepted_row_joint_failure_fraction": 0.05,
+    "maximum_accepted_geometry_any_failure_fraction": 0.05,
+    "selection": "maximum accepted rows; tie lower threshold, then lower quantile; same rule for both methods",
+    "no_eligible_threshold": "refer all",
+    "selected_threshold_confidence_certified": false,
+    "strict_gate": "always refer all in this unqualified development study",
+    "statistical_limit": "47 calibration geometries cannot reach the 59-all-pass fixed-policy minimum for 95/95; searching 21 thresholds also prevents a selected pointwise calibration interval being a certificate"
+  },
+  "audit": {
+    "models_preprocessing_eligibility_and_policies_frozen_before_current_audit_scores_or_error_evaluation": true,
+    "no_audit_tuning_or_method_winner": true,
+    "accepted_geometry": "at least one accepted row",
+    "geometry_success": "no unsafe or reference-unknown accepted row",
+    "bound": "exact one-sided 95% binomial lower geometry success bound for each fixed policy, endpoints explicit",
+    "bound_scope": "descriptive pointwise bound under hypothetical independent representative geometries, not simultaneous, physical or deployment confidence",
+    "all_rows_and_referrals_preserved": true
+  },
+  "diagnosis": {
+    "execute_after_policy_freeze": true,
+    "coefficient_failure_combinations": true,
+    "alpha_bands": ["alpha_le_minus10", "alpha_minus10_to_0", "alpha_0_to_10", "alpha_gt_10"],
+    "Re_band_edges": [100000, 300000, 1000000],
+    "geometry_moment_bias_summary": true,
+    "bias_diagnostics_do_not_authorize_label_or_geometry_corrections": true
+  }
+}

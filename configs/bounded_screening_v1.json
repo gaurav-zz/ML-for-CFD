@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "profile_id": "bounded_research_screening_v1",
+  "status": "frozen_research_budgets_not_engineering_certification",
+  "budgets": {
+    "Cl": {"absolute_floor": 0.05, "relative_fraction": 0.05},
+    "Cd": {"absolute_floor": 0.0001, "relative_fraction": 0.10},
+    "Cm": {"absolute_floor": 0.005, "relative_fraction": 0.05}
+  },
+  "formula": "max(absolute_floor, relative_fraction * abs(reference_coefficient))",
+  "reference_magnitude_not_prediction_magnitude": true,
+  "inclusive_boundary_roundoff": "8 * float64_epsilon * max(abs(prediction), abs(reference), budget); numerical cancellation only, not engineering tolerance relaxation",
+  "joint_pass_requires_all_three_coefficients": true,
+  "passing_budgets_does_not_guarantee_ranking_or_physical_accuracy": true,
+  "prediction_time_acceptance_qualified": false,
+  "confidence": {
+    "meaning": "probability that all required coefficient errors satisfy this versioned budget at matching qualified conditions",
+    "target_pass_probability": 0.95,
+    "target_statistical_confidence": 0.95,
+    "qualified_metric_available": false,
+    "budget_or_context_change_invalidates_old_calibration": true,
+    "independent_unit": "geometry, not correlated polar rows",
+    "zero_failure_one_sided_lower_bound": "0.05 ** (1 / n_independent_geometries)",
+    "minimum_all_pass_geometries_for_95_95_under_binomial_assumptions": 59,
+    "external_pilot_is_not_certification": true
+  },
+  "optional_load_caps": {
+    "mode": "section_2d_per_unit_span",
+    "required_context": ["rho_kg_m3", "speed_m_s", "chord_m"],
+    "optional_caps": ["max_lift_error_N_per_m", "max_drag_error_N_per_m", "max_moment_error_N_m_per_m"],
+    "lift_drag_scale": "0.5 * rho * speed**2 * chord",
+    "moment_scale": "0.5 * rho * speed**2 * chord**2",
+    "rule": "min(coefficient_budget, requested_load_cap / applicable_load_scale)",
+    "default_load_caps": null,
+    "finite_wing_loads_not_predicted": true
+  },
+  "audit": {
+    "model_source": "verified selective-floor ensemble OOF predictions, no model refitting or promotion",
+    "full_population_scope": "all 538380 OOF rows over 572 canonical-training geometries",
+    "exact_query_scope": {"Re": 200000, "Ncrit": 9, "Alphas": [0, 5, 10]},
+    "primary_Alpha": 5,
+    "source_labels": "XFOIL-associated NASA/AirfoilTools labels, not automatically experimental truth",
+    "original_canonical_validation_test_scored": false,
+    "passing_fraction_is_not_prediction_confidence": true,
+    "hard_geometries_or_bad_predictions_silently_dropped": false,
+    "budget_sensitivity_multipliers": [0.5, 1.0, 2.0],
+    "budget_sensitivity_not_a_selection_rule": true,
+    "shortlist_k": 5,
+    "review_budgets": [5, 10, 20, 40],
+    "shortlist_replay_query_scope": {"Re": 200000, "Ncrit": 9, "Alphas": [4, 5, 6]},
+    "existing_shortlist_replay_is_development_evidence": true
+  },
+  "S9104_disposition": {
+    "primary_independent_reference_cohort": "excluded_unqualified_reference",
+    "reason": "foil.tools supplies NeuralFoil large-model polars and a resampled geometry, not the bound author XFOIL 6.96 160-node analysis bundle",
+    "secondary_comparison_evidence": "available_model_generated_estimates_not_ground_truth",
+    "delete_a_source_record_without_confirmed_identity": false,
+    "historical_evidence_preserved": true,
+    "NASA_training_tables_changed": false,
+    "geometric_dataset_absence_qualified": false,
+    "provider": "https://foil.tools/api/v1",
+    "provider_solver": "NeuralFoil (large model)",
+    "provider_unknown_parameters_are_ignored": true,
+    "provider_documented_mach": 0,
+    "provider_public_request_limit_per_hour": 40,
+    "provider_data_not_inserted_into_primary_reference_cache": true
+  },
+  "external_pilot": {
+    "candidate_count": 20,
+    "seed": 20261122,
+    "selection": "sample source catalog by geometry/reference eligibility only, before inspecting surrogate errors; preserve every exclusion and failure",
+    "sources": ["public author datasets", "http://airfoiltools.com", "https://foil.tools/api/v1/airfoils"],
+    "geometry_absence_must_be_verified_against_all_825_source_cases": true,
+    "names_or_recent_upload_dates_do_not_establish_unseen_geometry": true,
+    "NeuralFoil_estimates_do_not_qualify_as_independent_physical_reference": true,
+    "automatic_collection_triggered_by_this_audit": false,
+    "next_execution_requires_frozen_catalog_snapshot_and_qualified_reference_bindings": true
+  },
+  "report": {
+    "graphs": ["coefficient and joint source-label pass rates", "worst geometry normalized-error distribution", "budget sensitivity", "shortlist recall versus review work"],
+    "graphs_must_state_development_or_secondary_source_scope": true,
+    "no_unseen_accuracy_or_solver_speedup_claim": true
+  },
+  "rationale_sources": [
+    "https://m-selig.ae.illinois.edu/uiuc_lsat/Low-Speed-Airfoil-Data-V1.pdf",
+    "https://m-selig.ae.illinois.edu/pubs/SeligDetersWilliamson-2011-AIAA-2011-875-LRN-AirfoilWindTunnelTesting.pdf",
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/",
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/",
+    "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "https://foil.tools/api-docs",
+    "https://foil.tools/validation"
+  ]
+}

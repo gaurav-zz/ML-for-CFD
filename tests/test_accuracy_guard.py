@@ -378,11 +378,18 @@ def test_workflow_has_explicit_fit_free_allowlist_and_safe_dispatch():
     assert set(workflow["on"]) == {"push", "pull_request", "workflow_dispatch"}
     portable = workflow["jobs"]["portable-checks"]
     command = next(step["run"] for step in portable["steps"] if "pytest -q" in step.get("run", ""))
-    assert command.split()[4:] == ["tests/test_accuracy_guard.py", "tests/test_metrics.py",
-                                    "tests/test_evaluation.py", "tests/test_kaggle_sync.py", "tests/test_kaggle_notebook.py",
-                                    "tests/test_analysis.py", "tests/test_study.py", "tests/test_auxiliary.py",
-                                    "tests/test_features.py", "tests/test_tail_risk.py", "tests/test_auxiliary_study.py",
-                                    "tests/test_ensemble.py", "tests/test_fold_gate.py", "tests/test_fold_study.py"]
+    assert command.split()[4:] == [
+        "tests/test_accuracy_guard.py", "tests/test_metrics.py",
+        "tests/test_evaluation.py", "tests/test_kaggle_sync.py", "tests/test_kaggle_notebook.py",
+        "tests/test_analysis.py", "tests/test_study.py", "tests/test_auxiliary.py",
+        "tests/test_features.py", "tests/test_tail_risk.py", "tests/test_auxiliary_study.py",
+        "tests/test_ensemble.py", "tests/test_fold_gate.py", "tests/test_fold_study.py",
+        "tests/test_reliability_analysis.py", "tests/test_referral_calibration.py",
+        "tests/test_conditional_risk.py", "tests/test_region_analysis.py",
+        "tests/test_region_referral.py", "tests/test_screening_shortlist.py",
+        "tests/test_reference_registry.py", "tests/test_screening.py", "tests/test_workbench.py",
+        "-m", '"not', "gpu", "and", "not", 'cloud_fit"',
+    ]
     cloud = workflow["jobs"]["cloud-accuracy"]
     assert cloud["if"] == "github.event_name == 'workflow_dispatch'"
     script = next(step["run"] for step in cloud["steps"] if "pull_run(" in step.get("run", ""))

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "protocol_id": "primary_reference_recovery_v1",
+  "status": "frozen_acquisition_and_quality_audit_only",
+  "model_comparison_approved": false,
+  "model_inference_calls": 0,
+  "model_fits": 0,
+  "solver_runs": 0,
+  "training_dataset_modified": false,
+  "primary_candidate": {
+    "case_id": "UIUC_E387E_V4_clean",
+    "data_kind": "primary_experimental_reduction",
+    "model_designation": "E387 (E)",
+    "builder": "Y. Tinel",
+    "condition_comment": "clean",
+    "lift_moment_url": "https://m-selig.ae.illinois.edu/pd/pub/lsat/vol4/e387_c_lft.txt",
+    "drag_url": "https://m-selig.ae.illinois.edu/pd/pub/lsat/vol4/e387_c_drg.txt",
+    "nominal_geometry_url": "https://m-selig.ae.illinois.edu/ads/coord/e387.dat",
+    "primary_report_url": "https://m-selig.ae.illinois.edu/pubs/SeligMcGranahan-2004-NREL-SR-500-34515-SixNRLAirfoils.pdf",
+    "data_index_url": "https://m-selig.ae.illinois.edu/pd.html",
+    "selected_lift_moment_run": {"run_id": "bm04978.dat", "average_Re": 200083, "reduction_program": "C10.20", "rows": 61},
+    "selected_drag_run": {"run_id": "bm04979.dat", "average_Re": 199879, "reduction_program": "C10.20", "rows": 19},
+    "joint_simultaneous_Cl_Cd_Cm_rows": false,
+    "preserve_sweep_order_and_repeated_Alphas": true,
+    "published_Cm_unavailable_run_ids": ["bm05121.dat"],
+    "published_unavailable_Cm_action": "retain published numeric value separately, mark measured/usable Cm false; do not silently use or delete rows",
+    "license": "GPL-2.0 data notice; retain UIUC attribution and distribution materials",
+    "license_url": "https://m-selig.ae.illinois.edu/pd/pub/lsat/GPL.TXT",
+    "manifest_url": "https://m-selig.ae.illinois.edu/pd/pub/lsat/MANIFEST.html",
+    "nominal_geometry_not_as_built_measurement": true,
+    "as_built_geometry_location": "primary report Appendix A, printed page 110; no standalone machine coordinate export qualified",
+    "Mach": null,
+    "Ncrit": null,
+    "Ncrit_9_not_inferred_from_measured_turbulence": true,
+    "alpha_values_not_interpolated_to_5_degrees": true,
+    "missing_bindings": [
+      "machine as-built contour with retained measurement/frame precision and source binding",
+      "Alpha/chord/reference-point/sign conventions reconciled with model source labels",
+      "transition/trip/roughness interpretation compatible with intended solver/source assumptions",
+      "separate lift/moment and drag runs cannot be treated as an original simultaneous joint row",
+      "conditions use run-average Reynolds and corrected Alphas, not the exact frozen Re200000/Alpha5 query",
+      "full-source geometry identity and canonical split qualification before any unseen/model score claim"
+    ]
+  },
+  "secondary_candidates": [
+    {
+      "case_id": "NASA_Ladson_NACA0012",
+      "numeric_url": "https://tmbwg.github.io/turbmodels/NACA0012_validation/CLCD_Ladson_expdata.dat",
+      "case_url": "https://tmbwg.github.io/turbmodels/naca0012_val.html",
+      "status": "primary_numeric_Cl_Cd_but_scope_blocked",
+      "Mach": 0.15,
+      "nominal_Re": 6000000,
+      "forced_transition": "both surfaces x/c=0.05 with documented grit zones",
+      "machine_Cm_available": false,
+      "linked_modified_CFD_geometry_not_experimental_model": true,
+      "automatic_substitution": false
+    },
+    {
+      "case_id": "published_XFOIL_E387_sample",
+      "geometry_url": "https://raw.githubusercontent.com/RobotLocomotion/xfoil/d11a1544b53623c01bb3b0cceb5862311be0e1f8/runs/e387.dat",
+      "polar_url": "https://raw.githubusercontent.com/RobotLocomotion/xfoil/d11a1544b53623c01bb3b0cceb5862311be0e1f8/runs/e387_09.100",
+      "status": "existing_solver_rows_but_generation_and_target_scope_unqualified",
+      "polar_solver_version": "6.90",
+      "included_source_version": "6.97",
+      "Re": 100000,
+      "Mach": 0,
+      "Ncrit": 9,
+      "exact_original_generation_geometry_panels_and_session_binding": false,
+      "automatic_substitution": false
+    }
+  ],
+  "NeuralFoil_raw_XFOIL_data": {
+    "inspected_commit": "987794104fd07fc279971451ce642e9b92b93b08",
+    "generation_code_is_actual_solver": true,
+    "raw_training_dataset_published_at_inspected_revision": false,
+    "NN_golden_values_not_reference_truth": true
+  },
+  "acquisition": {
+    "maximum_public_requests": 7,
+    "maximum_total_download_bytes": 30000000,
+    "solver_or_API_regeneration": false,
+    "graph_digitization": false,
+    "original_numeric_files_preserved": true,
+    "parsed_derivatives_labeled_and_license_retained": true,
+    "no_joint_row_stitching_or_nearest_condition_substitution": true
+  },
+  "comparison_gate": "separately reviewed compatible geometry/conditions/conventions/reference bindings required; acquisition is not model validation"
+}
